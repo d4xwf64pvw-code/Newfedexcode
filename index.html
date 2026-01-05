@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Express | Shipment Tracking</title>
+
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f9;
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+header {
+  background: #2a2a2a;
+  color: #fff;
+  padding: 18px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+h2 {
+  text-align: center;
+  margin-top: 25px;
+  color: #333;
+}
+
+input {
+  width: 70%;
+  padding: 10px;
+  margin-top: 15px;
+  border: 1px solid #999;
+  border-radius: 4px;
+}
+
+button {
+  padding: 11px 18px;
+  background: #0071bc;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#result {
+  display: none;
+  margin-top: 30px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+footer {
+  margin-top: 50px;
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<header>Global Express</header>
+
+<h2>Track Your Shipment</h2>
+
+<input id="codeInput" placeholder="Enter tracking number">
+<button onclick="track()">Track</button>
+
+<div id="result"></div>
+
+<footer>
+  You are safe here. This page is for presentation purposes only.
+</footer>
+
+<script>
+function track() {
+  const code = document.getElementById("codeInput").value.trim();
+  const result = document.getElementById("result");
+
+  const data = {
+    "GX839201": {
+      sender: "John Williams",
+      receiver: "Farhana Badal",
+      destination: "Lenasia South, Gauteng Province, South Africa",
+      contents: "Goods, Accessories, Gift Package",
+      status: "In transit – cleared for international delivery"
+    }
+  };
+
+  if (data[code]) {
+    const s = data[code];
+    result.style.display = "block";
+    result.innerHTML = `
+      <strong>Tracking Number:</strong> ${code}<br><br>
+      <strong>Sender:</strong> ${s.sender}<br>
+      <strong>Receiver:</strong> ${s.receiver}<br>
+      <strong>Destination:</strong> ${s.destination}<br>
+      <strong>Package Contents:</strong> ${s.contents}<br>
+      <strong>Status:</strong> ${s.status}
+    `;
+  } else {
+    result.style.display = "block";
+    result.innerHTML = "<strong>Tracking number not found.</strong>";
+  }
+}
+</script>
+
+</body>
+</html>
